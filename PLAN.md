@@ -1,6 +1,6 @@
 # HZCODE — Plan
 
-## Phase 2 (ACTIVE, not started) — Squad Command & Unit Control System
+## Phase 2 (IMPLEMENTED, in-game manual verification pending) — Squad Command & Unit Control System
 
 Goal: real player-facing FOLLOW / STAY / DEFEND orders for owned (tamed) units.
 
@@ -33,3 +33,4 @@ Goal: real player-facing FOLLOW / STAY / DEFEND orders for owned (tamed) units.
 
 ## Completed
 - Overnight mission (see RECAP.md): repackage, P0 entity fixes, variants + owner skins, mercenary faction + recruitment, materials, docs. HEAD `2ee3741`, tests 168/168, builds green, boot-verified.
+- Unit orders (2026-11-29): `EntityOrder` + synced/persisted state on `AbstractHordeMob`, server-validated `hzcode:main` `OrderPacket`, `G` key `OrdersScreen`, FOLLOW/STAY/DEFEND goals for soldier/scavenger/medic, order config values, LogicTests 201/201, offline build + jar smoke green, boot-checked in `Apocalypssia-4.94 codex` with no hzcode errors/FATAL. Manual in-game verification still pending.

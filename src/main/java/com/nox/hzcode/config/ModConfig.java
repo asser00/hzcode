@@ -98,6 +98,10 @@ public final class ModConfig {
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> tradeGiveItems;
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> tradeReceiveItems;
 
+        public final ForgeConfigSpec.DoubleValue orderFollowDistance;
+        public final ForgeConfigSpec.DoubleValue orderDefendRadius;
+        public final ForgeConfigSpec.DoubleValue orderDefendReturnDistance;
+
         public final ForgeConfigSpec.DoubleValue medicHealth;
         public final ForgeConfigSpec.BooleanValue medicNaturalSpawn;
         public final ForgeConfigSpec.IntValue medicHordeSize;
@@ -233,6 +237,12 @@ public final class ModConfig {
                     List.of("minecraft:bread", "minecraft:cooked_beef", "minecraft:apple", "minecraft:iron_ingot", "minecraft:gold_ingot"), v -> v instanceof String);
             tradeReceiveItems = b.comment("Possible rewards (one random item is given)").defineList("receiveItems",
                     List.of("minecraft:arrow", "minecraft:torch", "minecraft:bread", "minecraft:iron_ingot", "minecraft:string", "minecraft:leather", "minecraft:emerald", "hzcode:scrap_metal", "hzcode:weapon_part", "minecraft:golden_apple"), v -> v instanceof String);
+            b.pop();
+
+            b.comment("Unit orders (FOLLOW / STAY / DEFEND) for tamed soldiers, scavengers and medics").push("orders");
+            orderFollowDistance = b.comment("Distance the unit tries to keep from its owner while following").defineInRange("followDistance", 4.0, 2.0, 16.0);
+            orderDefendRadius = b.comment("Radius around the defend anchor scanned for hostile targets").defineInRange("defendRadius", 12.0, 4.0, 64.0);
+            orderDefendReturnDistance = b.comment("How far from the defend anchor a unit may chase before returning").defineInRange("defendReturnDistance", 16.0, 4.0, 64.0);
             b.pop();
         }
     }

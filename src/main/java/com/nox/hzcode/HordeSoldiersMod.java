@@ -1,11 +1,13 @@
 package com.nox.hzcode;
 
 import com.nox.hzcode.client.ClientModEvents;
+import com.nox.hzcode.client.OrdersKeybinds;
 import com.nox.hzcode.config.ModConfig;
 import com.nox.hzcode.entities.ModEntities;
 import com.nox.hzcode.event.ModEvents;
 import com.nox.hzcode.horde.HordeManager;
 import com.nox.hzcode.items.ModItems;
+import com.nox.hzcode.network.ModNetwork;
 import com.nox.hzcode.structure.ModStructures;
 import com.nox.hzcode.worldgen.ModSpawnPlacements;
 import net.minecraftforge.common.MinecraftForge;
@@ -25,6 +27,7 @@ public class HordeSoldiersMod {
         ModEntities.register(modBus);
         ModStructures.register(modBus);
         ModItems.register(modBus);
+        ModNetwork.register();
         modBus.addListener(ModSpawnPlacements::onCommonSetup);
         modBus.addListener(ModEvents::onEntityAttributeCreation);
         modBus.addListener(ModEntities::onBuildCreativeModeTab);
@@ -32,8 +35,10 @@ public class HordeSoldiersMod {
         modBus.addListener(ModEvents::onRegisterCapabilities);
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
             modBus.addListener(ClientModEvents::registerEntityRenderers);
+            modBus.addListener(OrdersKeybinds::register);
             // re-resolve skin pools after every resource reload (F3+T / pack changes)
-            modBus.addListener((net.minecraftforge.event.AddReloadListenerEvent e) ->
+            MinecraftForge.EVENT_BUS.addListener(OrdersKeybinds::onClientTick);
+            MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.AddReloadListenerEvent e) ->
                     e.addListener(new ClientModEvents.PoolInvalidator()));
         }
         MinecraftForge.EVENT_BUS.addListener(ModEvents::onRegisterCommands);

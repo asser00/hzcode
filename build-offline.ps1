@@ -85,7 +85,7 @@ Write-Output "== verifying production jar =="
 $chk = Join-Path $env:TEMP ('prodchk-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $chk -Force | Out-Null
 Set-Location $chk
-& $jarTool xf $prodJar META-INF/MANIFEST.MF META-INF/mods.toml 'com/nox/horde_soldiers/entities/ModEntities.class'
+& $jarTool xf $prodJar META-INF/MANIFEST.MF META-INF/mods.toml 'com/nox/hzcode/entities/ModEntities.class'
 $tb = [System.IO.File]::ReadAllBytes((Join-Path $chk 'META-INF\mods.toml'))
 if ($tb.Length -ge 3 -and $tb[0] -eq 0xEF -and $tb[1] -eq 0xBB -and $tb[2] -eq 0xBF) { throw 'production jar mods.toml has a UTF-8 BOM - Forge would reject it' }
 Write-Output 'mods.toml: BOM-free'

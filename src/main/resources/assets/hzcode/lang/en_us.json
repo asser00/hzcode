@@ -106,5 +106,12 @@
   "item.hzcode.mercenary_contract": "Mercenary Contract",
   "item.hzcode.scrap_metal": "Scrap Metal",
   "item.hzcode.weapon_part": "Weapon Part",
-  "entity.hzcode.soldier.mercenary": "Mercenary"
+  "entity.hzcode.soldier.mercenary": "Mercenary",
+  "key.categories.hzcode": "HZCODE",
+  "key.hzcode.orders": "Unit Orders",
+  "screen.hzcode.orders": "Unit Orders",
+  "config.hzcode.cat.orders": "Unit Orders",
+  "config.hzcode.orderFollowDistance": "Follow Distance",
+  "config.hzcode.orderDefendRadius": "Defend Radius",
+  "config.hzcode.orderDefendReturnDistance": "Defend Return Distance"
 }

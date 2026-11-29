@@ -60,7 +60,7 @@ powershell -File tools\restore-build-artifacts.ps1   # if build\cp / libs\tacz j
   that file. Never put tokens in chat/files/commits.
 
 ## Docs map
-- `PLAN.md` — active mission (Phase 2: squad commands) + prioritized backlog.
+- `PLAN.md` — Phase 2 squad commands implemented (manual in-game verification pending) + prioritized backlog.
 - `RECAP.md` — session-by-session history.
 - `.handoff.md` — how to resume work in a fresh session.
 - `docs/` — `FEATURES-2026-11-*.md`, `SKIN-ASSETS.md`, `TEST_ENV.md`, `CRASH-FIX-2026-11-20.md`, `FILE_MAP.md`, `manifest.json`.

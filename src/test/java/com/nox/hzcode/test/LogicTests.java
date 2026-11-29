@@ -16,6 +16,8 @@ import com.nox.hzcode.horde.HordeType;
 import com.nox.hzcode.horde.LeaderElection;
 import com.nox.hzcode.horde.LootTransfer;
 import com.nox.hzcode.entities.Variant;
+import com.nox.hzcode.entities.EntityOrder;
+import com.nox.hzcode.entities.UnitOrderState;
 import com.nox.hzcode.equipment.WeaponStocker;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -55,6 +57,7 @@ public final class LogicTests {
         testWeaponStocker();
         testSkinVariant();
         testVariants();
+        testEntityOrders();
         System.out.println("===================================");
         System.out.println("LogicTests: " + passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);
@@ -483,5 +486,48 @@ public final class LogicTests {
         check(FactionRelations.isHostile(Faction.ZOMBIE, Faction.MERCENARY), "faction.zombieHostileMercenary");
         check(FactionRelations.isHostile(Faction.MERCENARY, Faction.TERRORIST), "faction.mercenaryHostileTerrorist");
         check(HordeType.MERCENARY.faction() == Faction.MERCENARY, "type.mercenaryFaction");
+    }
+
+    private static void testEntityOrders() {
+        check(EntityOrder.parse("follow") == EntityOrder.FOLLOW, "unitOrder.parseFollow");
+        check(EntityOrder.parse(" stay ") == EntityOrder.STAY, "unitOrder.parseStayTrimmed");
+        check(EntityOrder.parse("DEFEND") == EntityOrder.DEFEND, "unitOrder.parseDefend");
+        check(EntityOrder.parse("patrol") == null, "unitOrder.parseInvalid");
+        check(EntityOrder.parse(null) == null, "unitOrder.parseNull");
+        check(EntityOrder.values().length == 3, "unitOrder.threeOrders");
+        check(EntityOrder.fromOrdinal(-1) == EntityOrder.FOLLOW, "unitOrder.badOrdinalDefaultsFollow");
+        check(EntityOrder.fromOrdinal(99) == EntityOrder.FOLLOW, "unitOrder.largeOrdinalDefaultsFollow");
+
+        UnitOrderState state = new UnitOrderState();
+        check(state.getOrder() == EntityOrder.FOLLOW, "unitOrder.defaultFollow");
+        check(state.getDefendAnchor() == null, "unitOrder.defaultNoAnchor");
+
+        BlockPos anchor = new BlockPos(10, 64, -7);
+        state.setOrder(EntityOrder.DEFEND, anchor);
+        check(state.getOrder() == EntityOrder.DEFEND, "unitOrder.transitionToDefend");
+        check(anchor.equals(state.getDefendAnchor()), "unitOrder.anchorCaptured");
+
+        state.setOrder(EntityOrder.STAY, new BlockPos(1, 2, 3));
+        check(state.getOrder() == EntityOrder.STAY, "unitOrder.transitionToStay");
+        check(anchor.equals(state.getDefendAnchor()), "unitOrder.anchorKeptOnStay");
+
+        CompoundTag tag = new CompoundTag();
+        state.writeNBT(tag);
+        UnitOrderState copy = new UnitOrderState();
+        copy.readNBT(tag);
+        check(copy.getOrder() == EntityOrder.STAY, "unitOrder.nbtOrderRoundTrip");
+        check(anchor.equals(copy.getDefendAnchor()), "unitOrder.nbtAnchorRoundTrip");
+
+        CompoundTag oldSave = new CompoundTag();
+        UnitOrderState legacy = new UnitOrderState();
+        legacy.readNBT(oldSave);
+        check(legacy.getOrder() == EntityOrder.FOLLOW, "unitOrder.oldSaveDefaultsFollow");
+        check(legacy.getDefendAnchor() == null, "unitOrder.oldSaveNoAnchor");
+
+        CompoundTag corrupt = new CompoundTag();
+        corrupt.putString("UnitOrder", "BOGUS");
+        UnitOrderState corruptState = new UnitOrderState();
+        corruptState.readNBT(corrupt);
+        check(corruptState.getOrder() == EntityOrder.FOLLOW, "unitOrder.corruptFallsBackFollow");
     }
 }

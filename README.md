@@ -122,7 +122,7 @@ this environment has no network, so runtime verification is limited to what can 
 - Features: horde engine, factions (incl. MERCENARY), medic seek-and-heal + self-defense melee, TACZ soldier/terrorist/mercenary
   loadouts (verified ids), scavenger melee + work system, barter trading, taming, weapon swap, male/female variants with
   owner skin pools (lazy-loaded, reload-safe), mercenary contract recruitment, war horn + support calls, horde_camp structure.
-- NOT yet implemented: squad commands (FOLLOW/STAY/DEFEND UI) - Phase 2, see `PLAN.md`; voice/sound system; see `PLAN.md` backlog.
+- Implemented: squad commands (FOLLOW/STAY/DEFEND via `G` key, server-validated orders UI) - Phase 2, see `PLAN.md`; NOT yet implemented: voice/sound system; see `PLAN.md` backlog.
 - Docs: `PROJECT.md` (identity/boundaries/deps/gotchas), `PLAN.md` (active plan + backlog), `RECAP.md` (session history),
   `.handoff.md` (resume guide), `docs/` (FEATURES-*, SKIN-ASSETS.md, TEST_ENV.md).
 

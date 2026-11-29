@@ -1,6 +1,7 @@
 package com.nox.hzcode.entities.ai.goal;
 
 import com.nox.hzcode.entities.ScavengerEntity;
+import com.nox.hzcode.entities.EntityOrder;
 import com.nox.hzcode.faction.FactionManager;
 import com.nox.hzcode.horde.ScavengerWorkManager;
 import java.util.EnumSet;
@@ -25,6 +26,7 @@ public class ScavengerWorkGoal extends Goal {
     @Override
     public boolean canUse() {
         if (!mob.isTamed()) return false;
+        if (mob.getOrder() != EntityOrder.FOLLOW) return false;
         if (!(mob.level() instanceof ServerLevel serverLevel)) return false;
         UUID ownerId = mob.getOwnerUUID();
         if (ownerId == null) return false;

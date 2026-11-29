@@ -1,5 +1,8 @@
 package com.nox.hzcode.entities.ai.goal;
 
+import com.nox.hzcode.config.ModConfig;
+import com.nox.hzcode.entities.AbstractHordeMob;
+import com.nox.hzcode.entities.EntityOrder;
 import com.nox.hzcode.entities.ITameableHorde;
 import java.util.EnumSet;
 import java.util.UUID;
@@ -34,16 +37,21 @@ public class TamedFollowGoal extends Goal {
 
     @Override
     public boolean canUse() {
+        if (!(mob instanceof AbstractHordeMob hordeMob) || hordeMob.getOrder() != EntityOrder.FOLLOW) return false;
         LivingEntity candidate = owner();
         if (candidate == null || candidate.isSpectator()) return false;
-        if (mob.distanceToSqr(candidate) < 36.0D) return false;
+        double followDistance = ModConfig.COMMON.orderFollowDistance.get();
+        if (mob.distanceToSqr(candidate) < followDistance * followDistance) return false;
         this.owner = candidate;
         return true;
     }
 
     @Override
     public boolean canContinueToUse() {
-        return owner != null && !mob.getNavigation().isDone() && mob.distanceToSqr(owner) > 100.0D;
+        if (!(mob instanceof AbstractHordeMob hordeMob) || hordeMob.getOrder() != EntityOrder.FOLLOW) return false;
+        if (owner == null) return false;
+        double followDistance = ModConfig.COMMON.orderFollowDistance.get();
+        return mob.distanceToSqr(owner) > followDistance * followDistance;
     }
 
     @Override

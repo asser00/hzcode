@@ -1,5 +1,7 @@
 package com.nox.hzcode.entities.ai.goal;
 
+import com.nox.hzcode.entities.AbstractHordeMob;
+import com.nox.hzcode.entities.EntityOrder;
 import com.nox.hzcode.entities.IHordeEntity;
 import com.nox.hzcode.faction.FactionManager;
 import com.nox.hzcode.horde.HordeRegistry;
@@ -24,6 +26,9 @@ public class FactionTargetGoal<T extends PathfinderMob> extends NearestAttackabl
 
     @Override
     public boolean canUse() {
+        if (mob instanceof AbstractHordeMob hordeMob && hordeMob.isTamed() && hordeMob.getOrder() != EntityOrder.FOLLOW) {
+            return false; // STAY/DEFEND use the order-specific targeting rules instead
+        }
         if (mob instanceof IHordeEntity hordeEntity && hordeEntity.getHordeId() != null
                 && !hordeEntity.isHordeLeader() && mob.level() instanceof ServerLevel serverLevel) {
             var controller = HordeRegistry.get(serverLevel).getHordeOf(mob.getUUID());

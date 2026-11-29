@@ -7,8 +7,11 @@ import com.nox.hzcode.entities.ai.goal.LootContainerGoal;
 import com.nox.hzcode.equipment.WeaponStocker;
 import com.nox.hzcode.entities.ai.goal.ScavengerDefenseGoal;
 import com.nox.hzcode.entities.ai.goal.ScavengerWorkGoal;
+import com.nox.hzcode.entities.ai.goal.TamedDefendAnchorGoal;
+import com.nox.hzcode.entities.ai.goal.TamedDefendGoal;
 import com.nox.hzcode.entities.ai.goal.TamedFollowGoal;
 import com.nox.hzcode.entities.ai.goal.TamedOwnerDefenseGoal;
+import com.nox.hzcode.entities.ai.goal.TamedStayGoal;
 import com.nox.hzcode.horde.HordeType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.DifficultyInstance;
@@ -52,6 +55,8 @@ public class ScavengerEntity extends AbstractHordeMob {
         this.goalSelector.addGoal(3, new ScavengerDefenseGoal(this));
         this.goalSelector.addGoal(4, new LootContainerGoal(this));
         this.goalSelector.addGoal(4, new TamedFollowGoal(this));
+        this.goalSelector.addGoal(4, new TamedStayGoal(this));
+        this.goalSelector.addGoal(4, new TamedDefendAnchorGoal(this));
         this.goalSelector.addGoal(5, new HordeFollowerGoal(this));
         this.goalSelector.addGoal(6, new ScavengerWorkGoal(this));
         this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.8));
@@ -59,6 +64,7 @@ public class ScavengerEntity extends AbstractHordeMob {
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new FactionTargetGoal<>(this, true));
         this.targetSelector.addGoal(2, new TamedOwnerDefenseGoal(this));
+        this.targetSelector.addGoal(3, new TamedDefendGoal(this));
     }
 
     @Override

@@ -3,10 +3,14 @@ package com.nox.hzcode.entities;
 import com.nox.hzcode.horde.HordeLink;
 import com.nox.hzcode.horde.HordeType;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -20,13 +24,24 @@ import org.jetbrains.annotations.Nullable;
  * persisted 27-slot inventory exposed through the Forge item-handler capability.
  */
 public abstract class AbstractHordeMob extends PathfinderMob implements IHordeEntity, ITameableHorde {
+    private static final EntityDataAccessor<Integer> ORDER =
+            SynchedEntityData.defineId(AbstractHordeMob.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<java.util.Optional<UUID>> OWNER =
+            SynchedEntityData.defineId(AbstractHordeMob.class, EntityDataSerializers.OPTIONAL_UUID);
     private final HordeLink hordeLink = new HordeLink();
-    @Nullable private java.util.UUID ownerUUID;
+    private final UnitOrderState unitOrderState = new UnitOrderState();
     private final ItemStackHandler inventory = new ItemStackHandler(27);
     private final LazyOptional<IItemHandler> itemCapability = LazyOptional.of(() -> inventory);
 
     protected AbstractHordeMob(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(ORDER, EntityOrder.FOLLOW.ordinal());
+        this.entityData.define(OWNER, java.util.Optional.empty());
     }
 
     @Override
@@ -54,7 +69,9 @@ public abstract class AbstractHordeMob extends PathfinderMob implements IHordeEn
         super.addAdditionalSaveData(tag);
         hordeLink.writeNBT(tag);
         tag.put("Inventory", inventory.serializeNBT());
-        if (ownerUUID != null) tag.putUUID("Owner", ownerUUID);
+        UUID owner = getOwnerUUID();
+        if (owner != null) tag.putUUID("Owner", owner);
+        unitOrderState.writeNBT(tag);
     }
 
     @Override
@@ -62,18 +79,37 @@ public abstract class AbstractHordeMob extends PathfinderMob implements IHordeEn
         super.readAdditionalSaveData(tag);
         hordeLink.readNBT(tag);
         if (tag.contains("Inventory")) inventory.deserializeNBT(tag.getCompound("Inventory"));
-        ownerUUID = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
+        setTamed(tag.hasUUID("Owner") ? tag.getUUID("Owner") : null);
+        unitOrderState.readNBT(tag);
+        this.entityData.set(ORDER, unitOrderState.getOrder().ordinal());
     }
 
     @Override
-    public boolean isTamed() { return ownerUUID != null; }
+    public boolean isTamed() { return getOwnerUUID() != null; }
 
     @Override
     @Nullable
-    public java.util.UUID getOwnerUUID() { return ownerUUID; }
+    public UUID getOwnerUUID() { return this.entityData.get(OWNER).orElse(null); }
 
     @Override
-    public void setTamed(@Nullable java.util.UUID owner) { this.ownerUUID = owner; }
+    public void setTamed(@Nullable UUID owner) {
+        this.entityData.set(OWNER, java.util.Optional.ofNullable(owner));
+    }
+
+    public EntityOrder getOrder() {
+        return EntityOrder.fromOrdinal(this.entityData.get(ORDER));
+    }
+
+    public void setOrder(EntityOrder order) {
+        if (order == null) return;
+        unitOrderState.setOrder(order, order == EntityOrder.DEFEND ? blockPosition() : null);
+        this.entityData.set(ORDER, order.ordinal());
+    }
+
+    @Nullable
+    public BlockPos getDefendAnchor() {
+        return unitOrderState.getDefendAnchor();
+    }
 
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {

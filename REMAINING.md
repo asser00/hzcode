@@ -7,7 +7,7 @@ Status legend: NOT STARTED / PARTIALLY IMPLEMENTED / IMPLEMENTED-UNVERIFIED. Sou
 - Confirm: skins render per gender (lazy pools), soldiers hold and FIRE TACZ guns, terrorists use smg/shotgun/pistol, mercenaries use dmr/sniper, medic navigates to injured allies and heals, scavenger holds melee and never a gun, mercenary contract recruitment works, `/locate structure hzcode:horde_camp` + worldgen OK (spawn_overrides fix).
 - How: launch via `E:\Games\Minecraft\polymc.exe --launch Apocalypssia-4.94`, play, then check `logs\latest.log`/`debug.log` for FATAL/hzcode errors and `crash-reports\`.
 
-## 2. [PHASE 2] Squad command system FOLLOW / STAY / DEFEND — NOT STARTED (full spec in PLAN.md)
+## 2. [PHASE 2] Squad command system FOLLOW / STAY / DEFEND — IMPLEMENTED-UNVERIFIED (manual in-game pass pending; full spec in PLAN.md)
 - `EntityOrder` enum + state on `ITameableHorde`/`AbstractHordeMob`, NBT persistence, client sync, default FOLLOW for old saves.
 - C2S packet on a new `SimpleChannel` (`hzcode:main`); server-side validation: entity exists, type/dimension, `isTamed()` + owner UUID match — reject unauthorized.
 - UI: keybind (G) -> raycast owned unit -> minimal screen, 3 buttons, active highlighted, close = no change.
