@@ -8,6 +8,7 @@ import com.nox.hzcode.event.ModEvents;
 import com.nox.hzcode.horde.HordeManager;
 import com.nox.hzcode.items.ModItems;
 import com.nox.hzcode.network.ModNetwork;
+import com.nox.hzcode.sound.ModSounds;
 import com.nox.hzcode.structure.ModStructures;
 import com.nox.hzcode.worldgen.ModSpawnPlacements;
 import net.minecraftforge.common.MinecraftForge;
@@ -28,6 +29,7 @@ public class HordeSoldiersMod {
         ModStructures.register(modBus);
         ModItems.register(modBus);
         ModNetwork.register();
+        ModSounds.register(modBus);
         modBus.addListener(ModSpawnPlacements::onCommonSetup);
         modBus.addListener(ModEvents::onEntityAttributeCreation);
         modBus.addListener(ModEntities::onBuildCreativeModeTab);
@@ -44,6 +46,7 @@ public class HordeSoldiersMod {
         MinecraftForge.EVENT_BUS.addListener(ModEvents::onRegisterCommands);
         MinecraftForge.EVENT_BUS.addListener(ModEvents::onEntityJoinLevel);
         MinecraftForge.EVENT_BUS.addListener(ModEvents::onLivingDeath);
+        MinecraftForge.EVENT_BUS.addListener(ModEvents::onLivingHurt);
         MinecraftForge.EVENT_BUS.addListener(ModEvents::onServerTick);
         MinecraftForge.EVENT_BUS.addListener(ModEvents::onServerStopping);
         MinecraftForge.EVENT_BUS.addListener(ModEvents::onEntityInteract);

@@ -1,0 +1,7 @@
+{
+  "unit_ambient": { "sounds": [ { "name": "hzcode:voice/unit_ambient" } ] },
+  "unit_hurt": { "sounds": [ { "name": "hzcode:voice/unit_hurt" } ] },
+  "unit_death": { "sounds": [ { "name": "hzcode:voice/unit_death" } ] },
+  "unit_combat": { "sounds": [ { "name": "hzcode:voice/unit_combat" } ] },
+  "unit_command": { "sounds": [ { "name": "hzcode:voice/unit_command" } ] }
+}

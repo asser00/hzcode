@@ -34,3 +34,4 @@ Goal: real player-facing FOLLOW / STAY / DEFEND orders for owned (tamed) units.
 ## Completed
 - Overnight mission (see RECAP.md): repackage, P0 entity fixes, variants + owner skins, mercenary faction + recruitment, materials, docs. HEAD `2ee3741`, tests 168/168, builds green, boot-verified.
 - Unit orders (2026-11-29): `EntityOrder` + synced/persisted state on `AbstractHordeMob`, server-validated `hzcode:main` `OrderPacket`, `G` key `OrdersScreen`, FOLLOW/STAY/DEFEND goals for soldier/scavenger/medic, order config values, LogicTests 201/201, offline build + jar smoke green, boot-checked in `Apocalypssia-4.94 codex` with no hzcode errors/FATAL. Manual in-game verification still pending.
+- Voice/sound (2026-11-30): `ModSounds` registry + `sounds.json` scaffold, vanilla fallback cues with deterministic gender pitch, server-side ambient/hurt/death/combat/command triggers with anti-spam cooldowns, `docs/VOICE-ASSETS.md`. Owner ogg files still pending.

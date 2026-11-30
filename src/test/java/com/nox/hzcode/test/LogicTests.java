@@ -18,6 +18,7 @@ import com.nox.hzcode.horde.LootTransfer;
 import com.nox.hzcode.entities.Variant;
 import com.nox.hzcode.entities.EntityOrder;
 import com.nox.hzcode.entities.UnitOrderState;
+import com.nox.hzcode.sound.VoicePitch;
 import com.nox.hzcode.equipment.WeaponStocker;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -58,6 +59,7 @@ public final class LogicTests {
         testSkinVariant();
         testVariants();
         testEntityOrders();
+        testVoicePitch();
         System.out.println("===================================");
         System.out.println("LogicTests: " + passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);
@@ -529,5 +531,14 @@ public final class LogicTests {
         UnitOrderState corruptState = new UnitOrderState();
         corruptState.readNBT(corrupt);
         check(corruptState.getOrder() == EntityOrder.FOLLOW, "unitOrder.corruptFallsBackFollow");
+    }
+
+    private static void testVoicePitch() {
+        float male = VoicePitch.forVariant(false, 12345L);
+        float female = VoicePitch.forVariant(true, 12345L);
+        check(female > male, "voice.femaleHigherPitch");
+        check(VoicePitch.forVariant(true, 999L) == VoicePitch.forVariant(true, 999L), "voice.deterministic");
+        check(male >= 0.90f && male <= 1.00f, "voice.maleInRange");
+        check(female >= 1.30f && female <= 1.40f, "voice.femaleInRange");
     }
 }

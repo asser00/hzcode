@@ -2,6 +2,7 @@ package com.nox.hzcode.network;
 
 import com.nox.hzcode.entities.AbstractHordeMob;
 import com.nox.hzcode.entities.EntityOrder;
+import com.nox.hzcode.sound.SoundCues;
 import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -38,6 +39,7 @@ public final class OrderPacket {
             EntityOrder order = EntityOrder.parse(packet.orderName);
             if (order == null) return;
             mob.setOrder(order);
+            SoundCues.command(mob);
             sender.displayClientMessage(Component.literal("Order: " + order.name()), true);
         });
         context.setPacketHandled(true);

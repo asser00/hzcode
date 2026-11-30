@@ -2,6 +2,7 @@ package com.nox.hzcode.entities;
 
 import com.nox.hzcode.horde.HordeLink;
 import com.nox.hzcode.horde.HordeType;
+import com.nox.hzcode.sound.SoundCues;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -10,6 +11,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.capabilities.Capability;
@@ -32,9 +34,21 @@ public abstract class AbstractHordeMob extends PathfinderMob implements IHordeEn
     private final UnitOrderState unitOrderState = new UnitOrderState();
     private final ItemStackHandler inventory = new ItemStackHandler(27);
     private final LazyOptional<IItemHandler> itemCapability = LazyOptional.of(() -> inventory);
+    private LivingEntity lastVoiceTarget;
 
     protected AbstractHordeMob(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!this.level().isClientSide) {
+            SoundCues.tickAmbient(this);
+            LivingEntity target = this.getTarget();
+            if (target != null && target.isAlive() && target != lastVoiceTarget) SoundCues.onTargetAcquired(this);
+            lastVoiceTarget = target;
+        }
     }
 
     @Override

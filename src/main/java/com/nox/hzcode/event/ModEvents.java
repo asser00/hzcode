@@ -10,6 +10,7 @@ import com.nox.hzcode.entities.SoldierEntity;
 import com.nox.hzcode.entities.TerroristEntity;
 import com.nox.hzcode.faction.FactionManager;
 import com.nox.hzcode.horde.HordeRegistry;
+import com.nox.hzcode.sound.SoundCues;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
@@ -25,6 +26,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -56,9 +58,14 @@ public final class ModEvents {
     }
 
     public static void onLivingDeath(LivingDeathEvent event) {
+        if (event.getEntity() instanceof AbstractHordeMob mob) SoundCues.play(mob, SoundCues.Cue.DEATH);
         if (event.getEntity() instanceof IHordeEntity && event.getEntity().level() instanceof ServerLevel serverLevel) {
             HordeRegistry.get(serverLevel).detach(event.getEntity().getUUID());
         }
+    }
+
+    public static void onLivingHurt(LivingHurtEvent event) {
+        if (event.getEntity() instanceof AbstractHordeMob mob) SoundCues.play(mob, SoundCues.Cue.HURT);
     }
 
     /** Re-apply faction relation overrides whenever the COMMON config (re)loads. */

@@ -15,7 +15,7 @@ Status legend: NOT STARTED / PARTIALLY IMPLEMENTED / IMPLEMENTED-UNVERIFIED. Sou
 - Config: followDistance, defendRadius, defendReturnDistance. Goals: adjust `TamedFollowGoal`, add stay/defend goals; keep medic healing + soldier TACZ + scavenger melee working under orders.
 - Tests: extend LogicTests (transitions, default, NBT round-trip, invalid order, owner auth, faction-aware defend targeting). Build production jar. Manual in-game test procedure. No MP claims without testing.
 
-## 3. Voice & sound system — NOT STARTED
+## 3. Voice & sound system — IMPLEMENTED-UNVERIFIED (vanilla fallbacks live; owner ogg assets pending)
 - `ModSounds` DeferredRegister + `sounds.json` scaffold; until owner supplies ogg files, use vanilla SoundEvents with gender pitch (`Variant.isFemale` -> higher `getSoundPitch`).
 - Triggers: ambient / hurt / death / combat / command acknowledgment; per-variant selection (male/female soldier, male/female scavenger, female medic); anti-spam cooldowns; server-side play, MP-synced by vanilla.
 - Deliverable: `docs/VOICE-ASSETS.md` manifest (path, trigger, format, license) for owner-supplied voices.
