@@ -20,9 +20,10 @@ Status legend: NOT STARTED / PARTIALLY IMPLEMENTED / IMPLEMENTED-UNVERIFIED. Sou
 - Triggers: ambient / hurt / death / combat / command acknowledgment; per-variant selection (male/female soldier, male/female scavenger, female medic); anti-spam cooldowns; server-side play, MP-synced by vanilla.
 - Deliverable: `docs/VOICE-ASSETS.md` manifest (path, trigger, format, license) for owner-supplied voices.
 
-## 4. Mercenary world presence & distinct behavior — PARTIALLY IMPLEMENTED
+## 4. Mercenary world presence & distinct behavior — IMPLEMENTED-UNVERIFIED (manual in-game pass pending)
 - Done: Faction.MERCENARY, flag on SoldierEntity, contract recruitment, mercenary skins, dmr/sniper loadouts.
-- Missing: spawn egg or biome modifier (natural spawn config exists but is inert), escort/guard/patrol AI profile, distinct voice, docs.
+- Done 2026-12-02: dedicated mercenary subtype + egg + config-gated biome spawns, escort offset, employer-priority defense, mercenary DEFEND radii, professional engagement distances, recruitment/payment/owner tests, docs.
+- Missing: marksman/heavy/recon role diversity, contract expansion/balance, patrol behavior, owner-supplied mercenary voice assets, manual in-game verification.
 
 ## 5. Materials & progression — PARTIALLY IMPLEMENTED
 - Done: mercenary_contract / scrap_metal / weapon_part items, contract recipe, creative tab entries, trade reward refs.
@@ -32,7 +33,7 @@ Status legend: NOT STARTED / PARTIALLY IMPLEMENTED / IMPLEMENTED-UNVERIFIED. Sou
 - Patrol routes, defensive encounters, more meaningful cross-faction interactions (soldier<->mercenary cooperation in combat, scavenger neutrality states). Matrix itself is COMPLETE (unit-verified).
 
 ## 7. Creative tab organization — PARTIALLY IMPLEMENTED
-- Single tab with all items + eggs; no mercenary egg; polish organization/labels.
+- Single tab with all items + eggs; mercenary egg added 2026-12-02; polish organization/labels remains.
 
 ## 8. Branding note (Super Warfare alt name) — NOT STARTED (1 page; no renames)
 

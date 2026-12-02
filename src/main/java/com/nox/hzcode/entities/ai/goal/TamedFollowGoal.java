@@ -4,6 +4,8 @@ import com.nox.hzcode.config.ModConfig;
 import com.nox.hzcode.entities.AbstractHordeMob;
 import com.nox.hzcode.entities.EntityOrder;
 import com.nox.hzcode.entities.ITameableHorde;
+import com.nox.hzcode.entities.MercenaryEntity;
+import com.nox.hzcode.entities.MercenaryTactics;
 import java.util.EnumSet;
 import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
@@ -11,6 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 
 /** Tamed horde mobs follow their owner. No-op for wild mobs. */
 public class TamedFollowGoal extends Goal {
@@ -35,12 +38,18 @@ public class TamedFollowGoal extends Goal {
         return null;
     }
 
+    private double followDistance() {
+        return mob instanceof MercenaryEntity
+                ? ModConfig.COMMON.mercenaryEscortDistance.get()
+                : ModConfig.COMMON.orderFollowDistance.get();
+    }
+
     @Override
     public boolean canUse() {
         if (!(mob instanceof AbstractHordeMob hordeMob) || hordeMob.getOrder() != EntityOrder.FOLLOW) return false;
         LivingEntity candidate = owner();
         if (candidate == null || candidate.isSpectator()) return false;
-        double followDistance = ModConfig.COMMON.orderFollowDistance.get();
+        double followDistance = followDistance();
         if (mob.distanceToSqr(candidate) < followDistance * followDistance) return false;
         this.owner = candidate;
         return true;
@@ -50,7 +59,7 @@ public class TamedFollowGoal extends Goal {
     public boolean canContinueToUse() {
         if (!(mob instanceof AbstractHordeMob hordeMob) || hordeMob.getOrder() != EntityOrder.FOLLOW) return false;
         if (owner == null) return false;
-        double followDistance = ModConfig.COMMON.orderFollowDistance.get();
+        double followDistance = followDistance();
         return mob.distanceToSqr(owner) > followDistance * followDistance;
     }
 
@@ -71,7 +80,16 @@ public class TamedFollowGoal extends Goal {
         this.mob.getLookControl().setLookAt(owner, 10.0F, this.mob.getMaxHeadXRot());
         if (--this.timeToRecalcPath <= 0) {
             this.timeToRecalcPath = 10;
-            this.mob.getNavigation().moveTo(owner, 1.15D);
+            if (mob instanceof MercenaryEntity) {
+                Vec3 look = owner.getLookAngle();
+                Vec3 lateral = new Vec3(-look.z, 0.0, look.x);
+                if (lateral.lengthSqr() < 0.001) lateral = new Vec3(1.0, 0.0, 0.0);
+                lateral = lateral.normalize().scale(MercenaryTactics.escortSide(mob.getUUID()) * followDistance());
+                Vec3 destination = owner.position().add(lateral);
+                this.mob.getNavigation().moveTo(destination.x, destination.y, destination.z, 1.15D);
+            } else {
+                this.mob.getNavigation().moveTo(owner, 1.15D);
+            }
         }
     }
 }

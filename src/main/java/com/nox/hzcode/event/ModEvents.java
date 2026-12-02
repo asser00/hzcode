@@ -8,6 +8,7 @@ import com.nox.hzcode.entities.ModEntities;
 import com.nox.hzcode.entities.ScavengerEntity;
 import com.nox.hzcode.entities.SoldierEntity;
 import com.nox.hzcode.entities.TerroristEntity;
+import com.nox.hzcode.entities.RecruitmentRules;
 import com.nox.hzcode.faction.FactionManager;
 import com.nox.hzcode.horde.HordeRegistry;
 import com.nox.hzcode.sound.SoundCues;
@@ -106,7 +107,7 @@ public final class ModEvents {
         if (event.getLevel().isClientSide()) return;
         if (!(event.getTarget() instanceof AbstractHordeMob mob)) return;
         HordeType type = mob.getHordeType();
-        if (type != HordeType.SOLDIER && type != HordeType.SCAVENGER && type != HordeType.MEDIC) return;
+        if (type != HordeType.SOLDIER && type != HordeType.SCAVENGER && type != HordeType.MEDIC && type != HordeType.MERCENARY) return;
         ModConfig.Common cfg = ModConfig.COMMON;
         Player player = event.getEntity();
         net.minecraft.world.item.ItemStack held = event.getItemStack();
@@ -216,7 +217,7 @@ public final class ModEvents {
                     }
                 }
                 String payName = payValid ? payItem.getName(new net.minecraft.world.item.ItemStack(payItem)).getString() : cfg.mercenaryPaymentItem.get();
-                if (!payValid || have < need) {
+                if (!RecruitmentRules.canPay(payValid, have, need)) {
                     player.displayClientMessage(Component.literal("Hiring costs " + need + " x " + payName + " - you have " + have + "."), true);
                     return;
                 }

@@ -41,6 +41,9 @@ public final class ModSpawnPlacements {
             SpawnPlacements.register(ModEntities.MEDIC.get(), SpawnPlacements.Type.ON_GROUND,
                     Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     (type, level, spawnType, pos, random) -> humanoidRule(HordeType.MEDIC, type, level, spawnType, pos, random));
+            SpawnPlacements.register(ModEntities.MERCENARY.get(), SpawnPlacements.Type.ON_GROUND,
+                    Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    (type, level, spawnType, pos, random) -> humanoidRule(HordeType.MERCENARY, type, level, spawnType, pos, random));
         });
     }
 

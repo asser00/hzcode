@@ -42,7 +42,7 @@ if (-not ($bc -match 'EntityType\$Builder\.m_20704_')) { throw 'jar is not reobf
 if ($bc -match 'EntityType\$Builder\.of:') { throw 'jar still contains mojmap call Builder.of - not reobfuscated' }
 Write-Output 'reobf OK (SRG m_20704_ present, no mojmap Builder.of), manifest has no FMLModType'
 if ($classes -lt 51) { throw "expected >=51 classes, got $classes" }
-if ($eggs -ne 5) { throw "expected 5 spawn-egg models, got $eggs" }
+if ($eggs -ne 6) { throw "expected 6 spawn-egg models, got $eggs" }
 Set-Location $root
 Write-Output '== logic tests =='
 $jars = @(Get-ChildItem (Join-Path $root 'build\cp'), (Join-Path $root 'build\jarsbak') -Filter '*.jar' -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName)

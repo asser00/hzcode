@@ -28,6 +28,8 @@ public final class ModEntities {
             () -> EntityType.Builder.of(TerroristEntity::new, MobCategory.CREATURE).sized(0.6f, 1.8f).build("hzcode_terrorist"));
     public static final RegistryObject<EntityType<MedicEntity>> MEDIC = ENTITY_TYPES.register("medic",
             () -> EntityType.Builder.of(MedicEntity::new, MobCategory.CREATURE).sized(0.6f, 1.8f).build("hzcode_medic"));
+    public static final RegistryObject<EntityType<MercenaryEntity>> MERCENARY = ENTITY_TYPES.register("mercenary",
+            () -> EntityType.Builder.of(MercenaryEntity::new, MobCategory.CREATURE).sized(0.6f, 1.8f).build("hzcode_mercenary"));
 
     public static final RegistryObject<Item> ZOMBIE_SPAWN_EGG = ITEMS.register("zombie_spawn_egg",
             () -> new ForgeSpawnEggItem(ZOMBIE, 0x4A7C3A, 0x2E4A6B, new Item.Properties()));
@@ -39,6 +41,8 @@ public final class ModEntities {
             () -> new ForgeSpawnEggItem(TERRORIST, 0x3A2E2A, 0xB08A68, new Item.Properties()));
     public static final RegistryObject<Item> MEDIC_SPAWN_EGG = ITEMS.register("medic_spawn_egg",
             () -> new ForgeSpawnEggItem(MEDIC, 0xD8D8D8, 0xC03030, new Item.Properties()));
+    public static final RegistryObject<Item> MERCENARY_SPAWN_EGG = ITEMS.register("mercenary_spawn_egg",
+            () -> new ForgeSpawnEggItem(MERCENARY, 0x8C6B3B, 0xD8D8D8, new Item.Properties()));
 
     private ModEntities() {}
 
@@ -55,6 +59,7 @@ public final class ModEntities {
             event.accept(SCAVENGER_SPAWN_EGG.get());
             event.accept(TERRORIST_SPAWN_EGG.get());
             event.accept(MEDIC_SPAWN_EGG.get());
+            event.accept(MERCENARY_SPAWN_EGG.get());
         }
     }
 
@@ -64,5 +69,6 @@ public final class ModEntities {
         event.put(SCAVENGER.get(), ScavengerEntity.createAttributes().build());
         event.put(TERRORIST.get(), TerroristEntity.createAttributes().build());
         event.put(MEDIC.get(), MedicEntity.createAttributes().build());
+        event.put(MERCENARY.get(), SoldierEntity.createAttributes().build());
     }
 }

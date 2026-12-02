@@ -113,5 +113,11 @@
   "config.hzcode.cat.orders": "Unit Orders",
   "config.hzcode.orderFollowDistance": "Follow Distance",
   "config.hzcode.orderDefendRadius": "Defend Radius",
-  "config.hzcode.orderDefendReturnDistance": "Defend Return Distance"
+  "config.hzcode.orderDefendReturnDistance": "Defend Return Distance",
+  "entity.hzcode.mercenary": "Mercenary",
+  "item.hzcode.mercenary_spawn_egg": "Mercenary Spawn Egg",
+  "config.hzcode.mercenaryEscortDistance": "Mercenary Escort Distance",
+  "config.hzcode.mercenaryProtectRadius": "Mercenary Employer Protection Radius",
+  "config.hzcode.mercenaryGuardRadius": "Mercenary Guard Radius",
+  "config.hzcode.mercenaryGuardReturnDistance": "Mercenary Guard Return Distance"
 }

@@ -19,6 +19,8 @@ import com.nox.hzcode.entities.Variant;
 import com.nox.hzcode.entities.EntityOrder;
 import com.nox.hzcode.entities.UnitOrderState;
 import com.nox.hzcode.sound.VoicePitch;
+import com.nox.hzcode.entities.MercenaryTactics;
+import com.nox.hzcode.entities.RecruitmentRules;
 import com.nox.hzcode.equipment.WeaponStocker;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -60,6 +62,7 @@ public final class LogicTests {
         testVariants();
         testEntityOrders();
         testVoicePitch();
+        testMercenaryOperations();
         System.out.println("===================================");
         System.out.println("LogicTests: " + passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);
@@ -540,5 +543,30 @@ public final class LogicTests {
         check(VoicePitch.forVariant(true, 999L) == VoicePitch.forVariant(true, 999L), "voice.deterministic");
         check(male >= 0.90f && male <= 1.00f, "voice.maleInRange");
         check(female >= 1.30f && female <= 1.40f, "voice.femaleInRange");
+    }
+
+    private static void testMercenaryOperations() {
+        check(MercenaryTactics.MIN_ENGAGE_DISTANCE > 6.0, "mercenary.longerMinimumRange");
+        check(MercenaryTactics.MAX_ENGAGE_DISTANCE > 40.0, "mercenary.longerMaximumRange");
+        UUID id = UUID.randomUUID();
+        int side = MercenaryTactics.escortSide(id);
+        check(side == MercenaryTactics.escortSide(id), "mercenary.escortSideDeterministic");
+        check(side == 1 || side == -1, "mercenary.escortSideValid");
+        double bodyguardScore = MercenaryTactics.employerThreatScore(4.0, 100.0);
+        double distantEmployerThreatScore = MercenaryTactics.employerThreatScore(100.0, 4.0);
+        check(bodyguardScore < distantEmployerThreatScore, "mercenary.employerThreatPrioritized");
+
+        check(!RecruitmentRules.canPay(false, 10, 2), "recruit.invalidPaymentItemRejected");
+        check(!RecruitmentRules.canPay(true, 1, 2), "recruit.insufficientPaymentRejected");
+        check(RecruitmentRules.canPay(true, 2, 2), "recruit.exactPaymentAccepted");
+        check(RecruitmentRules.canPay(true, 5, 2), "recruit.surplusPaymentAccepted");
+        check(!RecruitmentRules.canPay(true, 5, 0), "recruit.invalidCostRejected");
+
+        UUID owner = UUID.randomUUID();
+        UUID other = UUID.randomUUID();
+        check(RecruitmentRules.isOwner(owner, owner), "recruit.ownerAccepted");
+        check(!RecruitmentRules.isOwner(owner, other), "recruit.otherPlayerRejected");
+        check(!RecruitmentRules.isOwner(null, owner), "recruit.missingOwnerRejected");
+        check(!RecruitmentRules.isOwner(owner, null), "recruit.missingSenderRejected");
     }
 }

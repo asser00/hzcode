@@ -3,6 +3,8 @@ package com.nox.hzcode.entities.ai.goal;
 import com.nox.hzcode.config.ModConfig;
 import com.nox.hzcode.entities.AbstractHordeMob;
 import com.nox.hzcode.entities.EntityOrder;
+import com.nox.hzcode.entities.MercenaryEntity;
+import com.nox.hzcode.entities.MercenaryTactics;
 import com.nox.hzcode.faction.FactionManager;
 import java.util.EnumSet;
 import java.util.List;
@@ -32,23 +34,40 @@ public class TamedDefendGoal extends TargetGoal {
                 && hordeMob.getDefendAnchor() != null;
     }
 
+    private double defendRadius() {
+        return mob instanceof MercenaryEntity
+                ? ModConfig.COMMON.mercenaryGuardRadius.get()
+                : ModConfig.COMMON.orderDefendRadius.get();
+    }
+
+    private double defendReturnDistance() {
+        return mob instanceof MercenaryEntity
+                ? ModConfig.COMMON.mercenaryGuardReturnDistance.get()
+                : ModConfig.COMMON.orderDefendReturnDistance.get();
+    }
+
     @Override
     public boolean canUse() {
         if (!isDefendOrdered()) return false;
         BlockPos anchor = ((AbstractHordeMob) mob).getDefendAnchor();
-        double radius = ModConfig.COMMON.orderDefendRadius.get();
+        double radius = defendRadius();
         AABB box = AABB.ofSize(Vec3.atCenterOf(anchor), radius * 2.0, radius * 2.0, radius * 2.0);
         List<LivingEntity> candidates = mob.level().getEntitiesOfClass(LivingEntity.class, box, candidate ->
                 candidate != mob
                         && candidate.isAlive()
                         && FactionManager.isHostileTo(mob, candidate)
                         && candidate.distanceToSqr(Vec3.atCenterOf(anchor)) <= radius * radius);
+        LivingEntity owner = null;
+        if (mob instanceof MercenaryEntity && mob instanceof AbstractHordeMob tameable && tameable.getOwnerUUID() != null) {
+            owner = mob.level().getPlayerByUUID(tameable.getOwnerUUID());
+        }
         LivingEntity nearest = null;
         double best = Double.MAX_VALUE;
         for (LivingEntity candidate : candidates) {
-            double distance = mob.distanceToSqr(candidate);
-            if (distance < best) {
-                best = distance;
+            double score = owner == null ? mob.distanceToSqr(candidate)
+                    : MercenaryTactics.employerThreatScore(candidate.distanceToSqr(owner), mob.distanceToSqr(candidate));
+            if (score < best) {
+                best = score;
                 nearest = candidate;
             }
         }
@@ -62,7 +81,7 @@ public class TamedDefendGoal extends TargetGoal {
         if (!isDefendOrdered() || target == null || !target.isAlive()) return false;
         if (!FactionManager.isHostileTo(mob, target)) return false;
         BlockPos anchor = ((AbstractHordeMob) mob).getDefendAnchor();
-        double returnDistance = ModConfig.COMMON.orderDefendReturnDistance.get();
+        double returnDistance = defendReturnDistance();
         return target.distanceToSqr(Vec3.atCenterOf(anchor)) <= returnDistance * returnDistance;
     }
 

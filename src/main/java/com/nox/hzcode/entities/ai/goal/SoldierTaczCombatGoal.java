@@ -2,6 +2,8 @@ package com.nox.hzcode.entities.ai.goal;
 
 import com.nox.hzcode.config.ModConfig;
 import com.nox.hzcode.entities.IHordeEntity;
+import com.nox.hzcode.entities.MercenaryEntity;
+import com.nox.hzcode.entities.MercenaryTactics;
 import com.nox.hzcode.horde.HordeController;
 import com.nox.hzcode.horde.HordeOrder;
 import com.nox.hzcode.horde.HordeRegistry;
@@ -31,6 +33,18 @@ public class SoldierTaczCombatGoal extends Goal {
     public SoldierTaczCombatGoal(PathfinderMob mob) {
         this.mob = mob;
         setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+    }
+
+    private boolean professional() {
+        return mob instanceof MercenaryEntity;
+    }
+
+    private double maxEngageDistance() {
+        return professional() ? MercenaryTactics.MAX_ENGAGE_DISTANCE : MAX_ENGAGE_DISTANCE;
+    }
+
+    private double minEngageDistance() {
+        return professional() ? MercenaryTactics.MIN_ENGAGE_DISTANCE : MIN_ENGAGE_DISTANCE;
     }
 
     @Override
@@ -73,7 +87,7 @@ public class SoldierTaczCombatGoal extends Goal {
 
         manageMovement(dist, target);
 
-        boolean inRange = dist <= MAX_ENGAGE_DISTANCE;
+        boolean inRange = dist <= maxEngageDistance();
         if (inRange && mob.hasLineOfSight(target)) {
             TacZAdapter.setAiming(mob, true);
             aimTime++;
@@ -105,9 +119,9 @@ public class SoldierTaczCombatGoal extends Goal {
 
     private void manageMovement(double dist, LivingEntity target) {
         double speed = mob.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) * 8.0 + 0.6;
-        if (dist > MAX_ENGAGE_DISTANCE) {
+        if (dist > maxEngageDistance()) {
             mob.getNavigation().moveTo(target, speed);
-        } else if (dist < MIN_ENGAGE_DISTANCE) {
+        } else if (dist < minEngageDistance()) {
             Vec3 away = mob.position().subtract(target.position()).normalize();
             mob.getNavigation().moveTo(mob.getX() + away.x * 4.0, mob.getY(), mob.getZ() + away.z * 4.0, speed);
         } else if (mob.getNavigation().isDone()) {
@@ -115,7 +129,9 @@ public class SoldierTaczCombatGoal extends Goal {
             int side = (mob.getUUID().hashCode() & 1) == 0 ? 1 : -1;
             Vec3 dir = target.position().subtract(mob.position()).normalize();
             double px = -dir.z * side, pz = dir.x * side;
-            mob.getNavigation().moveTo(mob.getX() + px * 3.0, mob.getY(), mob.getZ() + pz * 3.0, speed * 0.8);
+            double strafeDistance = professional() ? 2.0 : 3.0;
+            double strafeSpeed = professional() ? speed * 0.5 : speed * 0.8;
+            mob.getNavigation().moveTo(mob.getX() + px * strafeDistance, mob.getY(), mob.getZ() + pz * strafeDistance, strafeSpeed);
         }
     }
 }

@@ -1,37 +1,43 @@
-# HZCODE — Plan
+# HZCODE — Development Roadmap
 
-## Phase 2 (IMPLEMENTED, in-game manual verification pending) — Squad Command & Unit Control System
+Status legend: COMPLETED, IN PROGRESS, NEXT, PLANNED, OPTIONAL, DEFERRED.
+Source of truth is git + `src/`; runtime claims need log/manual evidence, not just unit/boot checks.
 
-Goal: real player-facing FOLLOW / STAY / DEFEND orders for owned (tamed) units.
+## COMPLETED (do not reopen without a concrete issue)
+- Mod id `hzcode`, package `com.nox.hzcode`, jar `HZCODE.jar`; HZHER read-only/untouched.
+- Faction system (`Faction`, `FactionRelations`, `FactionManager`, config overrides); unit-verified matrix.
+- Horde engine: controller/registry/saved data/spawner/navigation/formation/election/loot transfer.
+- Entities: zombie, soldier, scavenger, terrorist, medic; TACZ loadouts; medic heal; scavenger melee/work; variants + lazy skins.
+- Mercenary foundation: `Faction.MERCENARY`, mercenary soldier flag, contract + payment recruitment, mercenary skins, dmr/sniper loadouts.
+- Materials foundation: `mercenary_contract`, `scrap_metal`, `weapon_part`, contract recipe, tab entries, trade rewards.
+- Phase 2 unit orders: `EntityOrder`, synced/persisted order + defend anchor, server-validated `hzcode:main` `OrderPacket`, `G` `OrdersScreen`, FOLLOW/STAY/DEFEND goals, order config, LogicTests 201/201 at the time, offline build + jar smoke green, boot-checked in `Apocalypssia-4.94 codex` with no hzcode ERROR/FATAL in the checked window. Manual in-game pass pending.
+- Voice/sound infrastructure: `ModSounds`, `sounds.json` scaffold, vanilla fallbacks, deterministic gender pitch, server triggers/cooldowns, `docs/VOICE-ASSETS.md`. LogicTests 205/205, build green, boot-checked as above. Owner ogg assets pending.
+- Offline build/test pipeline: `build-offline.ps1`, `tools/run-tests.ps1`, reobf/BOM/SRG checks.
+- Phase 3 mercenary vertical slice (2026-12-02): dedicated `hzcode:mercenary` subtype reusing `SoldierEntity`, spawn egg, config-gated biome spawns, renderer/attributes/tags/lang. Escort uses a deterministic lateral employer offset; employer defense prioritizes hostiles near the employer; DEFEND reuses the persisted anchor with mercenary-specific radii; professional TACZ engagement band is 12-56 blocks with slower strafing. Recruitment/payment and owner authorization helpers are unit-tested. LogicTests 219/219, offline production build + six-egg JAR smoke green, boot-checked in `Apocalypssia-4.94 codex` with `hzcode 2.0.1` loaded and zero hzcode ERROR/FATAL in the checked log. Manual in-game verification pending.
 
-### Spec
-- `EntityOrder` enum: FOLLOW, STAY, DEFEND (+ parse; extensible for PATROL/GUARD/HOLD_FIRE/ENGAGE/RETREAT/REGROUP/ESCORT later).
-- State lives on `ITameableHorde`/`AbstractHordeMob`: order + defend anchor, persisted in entity NBT, default FOLLOW (safe for old saves), synched to clients (EntityDataAccessor or deterministic+persisted).
-- Network: `SimpleChannel` (`hzcode:main`), C2S `OrderPacket(entityId, order)`; server validates: entity exists, correct dimension/type, `isTamed()` and `getOwnerUUID().equals(sender)` — never trust client claims. Reject unauthorized silently/with message.
-- UI: keybind (suggest G) → raycast owned unit within ~6 blocks → minimal `Screen` with 3 buttons, active order highlighted; button → packet; closing without selection changes nothing.
-- Behavior:
-  - FOLLOW: follow owner at configurable distance, no teleport spam, resume after combat, keep combat/faction rules.
-  - STAY: stop following, hold position (block wander), still self-defend when attacked, persists across save/load.
-  - DEFEND: anchor = position when ordered; engage hostiles (per `FactionManager`) within configurable radius around anchor/owner; return to anchor after combat; no infinite chase; never attack neutral/allied.
-- Config: follow distance, defend radius, defend return distance; throttle path recalcs; combat must not permanently override the order.
-- Compatibility: medic healing keeps working under FOLLOW/DEFEND; soldier TACZ combat intact; scavenger melee intact; mercenary recruit/ownership intact; faction matrix remains authoritative. Unsupported combos must fail explicitly, not silently.
-- Tests: extend `LogicTests` — order transitions, default, NBT round-trip, invalid order parse, faction-aware defend targeting, ownership helpers. Run full suite; build production jar. No multiplayer claims without testing. Provide exact manual in-game test procedure.
-- Done = the 12 definition-of-done items (working FOLLOW/STAY/DEFEND, real UI, server-authoritative, owner validation, persistence, client sync, AI intact, tests pass, build succeeds, documented).
+## IN PROGRESS
+- Phase 2.1 gameplay validation checklist below; owner-assisted, non-blocking.
 
-### Suggested integration points (verified in source)
-- `ITameableHorde` + `AbstractHordeMob` (owner NBT already there) — add order/anchor + NBT.
-- Goals: modify `TamedFollowGoal.canUse` (skip when STAY/DEFEND), add `TamedStayGoal` (MOVE flag blocks stroll), add `TamedDefendGoal` (scan hostiles near anchor via `FactionManager.isHostileTo`, set target, else return to anchor).
-- Register goals in Soldier/Scavenger/Medic entities.
-- Client: `ClientModEvents` keybind registration + `RegisterKeyMappingsEvent`, `OrdersScreen`, tick handler via `MinecraftForge.EVENT_BUS`.
+## NEXT
+- Phase 4 / M4.1 repair and maintenance loop: scrap_metal + weapon_part repair recipes and scavenger-gathering integration.
 
-## Backlog (prioritized, from the 2026-11-27 post-overnight audit)
-1. In-game verification of P0 fixes: join a world; confirm skins render (lazy pools), soldiers fire TACZ guns, medic navigates+heals, scavenger melee, mercenary recruit. (blocks everything else)
-2. Voice/sound infrastructure: `ModSounds` registry + `sounds.json` scaffold, vanilla-sound fallback with gender pitch (`Variant`), `docs/VOICE-ASSETS.md` manifest (male/female soldier, male/female scavenger, female medic; ambient/hurt/death/combat/command).
-3. Mercenary world presence: spawn egg or biome modifier + distinct escort/guard behavior.
-4. Materials/progression: crafting chains for scrap_metal/weapon_part, scavenger-gathering integration, repair system.
-5. Faction dynamics extras (patrol/defensive encounters), creative tab polish, Super Warfare branding note.
+## PLANNED
+- Phase 3 / M3.3 contract expansion and functional role diversity: marksman/heavy/recon only when each adds real behavior/equipment; recruitment cost balance.
+- Phase 4 materials/economy loop: repair/maintenance, scrap/weapon-part sinks, scavenger gathering integration, recruitment balance.
+- Phase 5 faction world dynamics: patrols/camps/encounters/reinforcements, performance-bounded.
+- Phase 6 squad expansion on top of FOLLOW/STAY/DEFEND.
+- Phase 7 immersion/content using existing manifests.
+- Phase 8 continuous quality: AI/path/tick perf, sync, MP, save/load, config, tests, build stability.
 
-## Completed
-- Overnight mission (see RECAP.md): repackage, P0 entity fixes, variants + owner skins, mercenary faction + recruitment, materials, docs. HEAD `2ee3741`, tests 168/168, builds green, boot-verified.
-- Unit orders (2026-11-29): `EntityOrder` + synced/persisted state on `AbstractHordeMob`, server-validated `hzcode:main` `OrderPacket`, `G` key `OrdersScreen`, FOLLOW/STAY/DEFEND goals for soldier/scavenger/medic, order config values, LogicTests 201/201, offline build + jar smoke green, boot-checked in `Apocalypssia-4.94 codex` with no hzcode errors/FATAL. Manual in-game verification still pending.
-- Voice/sound (2026-11-30): `ModSounds` registry + `sounds.json` scaffold, vanilla fallback cues with deterministic gender pitch, server-side ambient/hurt/death/combat/command triggers with anti-spam cooldowns, `docs/VOICE-ASSETS.md`. Owner ogg files still pending.
+## OPTIONAL
+- Super Warfare branding note (no renames), creative tab polish, extra ambient events.
+
+## DEFERRED
+- Multiplayer claims until server-tested.
+- HZHER coexistence re-test until HZHER.jar is intentionally present.
+
+## Phase 2.1 — Gameplay validation checklist
+In one world: soldier spawn + TACZ fire/reload; scavenger melee/skin; medic navigate/heal; mercenary contract payment + dmr/sniper combat; variants; F3+T skin reload; `G` orders; voice cues; save/reload keeps owner/order/anchor/inventory. Check `logs/latest.log`, `debug.log`, `crash-reports` for hzcode ERROR/FATAL.
+
+## Historical Phase 2 spec (preserved)
+FOLLOW/STAY/DEFEND: `EntityOrder`; state on `ITameableHorde`/`AbstractHordeMob`; NBT + client sync; `SimpleChannel` C2S packet validated server-side for entity/dimension/tamed/owner; `G` key raycast UI with active order highlighted; FOLLOW distance config, STAY hold/self-defense, DEFEND anchor/radius/return; preserve medic/TACZ/scavenger/mercenary systems; extend LogicTests; build production jar; no MP claims without testing.

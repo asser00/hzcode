@@ -116,6 +116,10 @@ public final class ModConfig {
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> mercenaryWeaponClasses;
         public final ForgeConfigSpec.ConfigValue<String> mercenaryPaymentItem;
         public final ForgeConfigSpec.IntValue mercenaryPaymentCount;
+        public final ForgeConfigSpec.DoubleValue mercenaryEscortDistance;
+        public final ForgeConfigSpec.DoubleValue mercenaryProtectRadius;
+        public final ForgeConfigSpec.DoubleValue mercenaryGuardRadius;
+        public final ForgeConfigSpec.DoubleValue mercenaryGuardReturnDistance;
 
         Common(ForgeConfigSpec.Builder b) {
             b.comment("General").push("general");
@@ -224,11 +228,15 @@ public final class ModConfig {
 
             b.comment("Mercenaries (trade-only soldiers; cannot be tamed)").push("mercenary");
             mercenaryHordeSize = b.comment("Mercenary group size when spawned as a horde").defineInRange("hordeSize", 3, 1, 12);
-            mercenaryNaturalSpawn = b.comment("Mercenaries spawn naturally in the overworld").define("naturalSpawn", false);
+            mercenaryNaturalSpawn = b.comment("Mercenaries spawn naturally in the overworld").define("naturalSpawn", true);
             mercenaryWeaponClasses = b.comment("TACZ weapon classes mercenaries draw from (professional: dmr/sniper)").defineList("weaponClasses",
                     List.of("dmr", "sniper"), v -> v instanceof String);
             mercenaryPaymentItem = b.comment("Item required as payment to hire a mercenary").define("paymentItem", "minecraft:diamond");
             mercenaryPaymentCount = b.comment("Amount of the payment item required to hire a mercenary").defineInRange("paymentCount", 2, 1, 64);
+            mercenaryEscortDistance = b.comment("Lateral escort distance from the employer").defineInRange("escortDistance", 5.0, 2.0, 16.0);
+            mercenaryProtectRadius = b.comment("Radius around the employer scanned for escort threats").defineInRange("protectRadius", 16.0, 4.0, 48.0);
+            mercenaryGuardRadius = b.comment("Radius around a mercenary defend anchor").defineInRange("guardRadius", 16.0, 4.0, 64.0);
+            mercenaryGuardReturnDistance = b.comment("Maximum chase distance from a mercenary defend anchor").defineInRange("guardReturnDistance", 20.0, 4.0, 64.0);
             b.pop();
 
             b.comment("Trading: give a scavenger/soldier one of these items to barter for a random reward").push("trading");

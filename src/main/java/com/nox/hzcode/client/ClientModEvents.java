@@ -114,6 +114,7 @@ public final class ClientModEvents {
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.ZOMBIE.get(), HordeZombieRenderer::new);
         event.registerEntityRenderer(ModEntities.SOLDIER.get(), SoldierRenderer::new);
+        event.registerEntityRenderer(ModEntities.MERCENARY.get(), SoldierRenderer::new);
         event.registerEntityRenderer(ModEntities.SCAVENGER.get(), ctx -> new SkinHumanoidRenderer<>(ctx, "scavenger", false));
         event.registerEntityRenderer(ModEntities.TERRORIST.get(), ctx -> new SkinHumanoidRenderer<>(ctx, "terrorist", false));
         event.registerEntityRenderer(ModEntities.MEDIC.get(), ctx -> new SkinHumanoidRenderer<>(ctx, "medic", true)); // medics are female

@@ -2,6 +2,7 @@ package com.nox.hzcode.network;
 
 import com.nox.hzcode.entities.AbstractHordeMob;
 import com.nox.hzcode.entities.EntityOrder;
+import com.nox.hzcode.entities.RecruitmentRules;
 import com.nox.hzcode.sound.SoundCues;
 import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
@@ -35,7 +36,7 @@ public final class OrderPacket {
             if (sender == null) return;
             Entity entity = sender.level().getEntity(packet.entityId);
             if (!(entity instanceof AbstractHordeMob mob) || entity.level() != sender.level()) return;
-            if (!mob.isTamed() || !sender.getUUID().equals(mob.getOwnerUUID())) return;
+            if (!mob.isTamed() || !RecruitmentRules.isOwner(mob.getOwnerUUID(), sender.getUUID())) return;
             EntityOrder order = EntityOrder.parse(packet.orderName);
             if (order == null) return;
             mob.setOrder(order);
