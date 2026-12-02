@@ -44,6 +44,7 @@ public final class ModItems {
                 output.accept(ModEntities.SCAVENGER_SPAWN_EGG.get());
                 output.accept(ModEntities.TERRORIST_SPAWN_EGG.get());
                 output.accept(ModEntities.MEDIC_SPAWN_EGG.get());
+                output.accept(ModEntities.MERCENARY_SPAWN_EGG.get());
                 output.accept(TAMING_TREAT.get());
                 output.accept(WAR_HORN.get());
                 output.accept(SUPPORT_CALL_1.get());

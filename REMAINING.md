@@ -25,9 +25,10 @@ Status legend: NOT STARTED / PARTIALLY IMPLEMENTED / IMPLEMENTED-UNVERIFIED. Sou
 - Done 2026-12-02: dedicated mercenary subtype + egg + config-gated biome spawns, escort offset, employer-priority defense, mercenary DEFEND radii, professional engagement distances, recruitment/payment/owner tests, docs.
 - Missing: marksman/heavy/recon role diversity, contract expansion/balance, patrol behavior, owner-supplied mercenary voice assets, manual in-game verification.
 
-## 5. Materials & progression — PARTIALLY IMPLEMENTED
+## 5. Materials & progression — IMPLEMENTED-UNVERIFIED (core loop implemented; manual in-game pass pending)
 - Done: mercenary_contract / scrap_metal / weapon_part items, contract recipe, creative tab entries, trade reward refs.
-- Missing: crafting chains (scrap/weapon parts), scavenger-gathering integration, repair/maintenance, balance.
+- Done 2026-12-02: nugget->scrap and scrap->weapon-part crafting chains, contract requires weapon part, anvil repair via scrap/part, scavenger salvage returns, mercenary egg in mod tab.
+- Missing: equipment upgrade paths, scarcity/recruitment-cost balance, manual recipe/anvil/scavenger verification.
 
 ## 6. Faction dynamics extras — NOT STARTED
 - Patrol routes, defensive encounters, more meaningful cross-faction interactions (soldier<->mercenary cooperation in combat, scavenger neutrality states). Matrix itself is COMPLETE (unit-verified).

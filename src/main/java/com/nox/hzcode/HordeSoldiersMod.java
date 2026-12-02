@@ -50,6 +50,7 @@ public class HordeSoldiersMod {
         MinecraftForge.EVENT_BUS.addListener(ModEvents::onServerTick);
         MinecraftForge.EVENT_BUS.addListener(ModEvents::onServerStopping);
         MinecraftForge.EVENT_BUS.addListener(ModEvents::onEntityInteract);
+        MinecraftForge.EVENT_BUS.addListener(ModEvents::onAnvilUpdate);
         MinecraftForge.EVENT_BUS.addListener(ModEvents::onServerStarted);
         MinecraftForge.EVENT_BUS.addListener(HordeManager::onServerTick);
     }

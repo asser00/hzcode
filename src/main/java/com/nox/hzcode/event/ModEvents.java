@@ -9,6 +9,8 @@ import com.nox.hzcode.entities.ScavengerEntity;
 import com.nox.hzcode.entities.SoldierEntity;
 import com.nox.hzcode.entities.TerroristEntity;
 import com.nox.hzcode.entities.RecruitmentRules;
+import com.nox.hzcode.items.ModItems;
+import com.nox.hzcode.items.RepairRules;
 import com.nox.hzcode.faction.FactionManager;
 import com.nox.hzcode.horde.HordeRegistry;
 import com.nox.hzcode.sound.SoundCues;
@@ -67,6 +69,21 @@ public final class ModEvents {
 
     public static void onLivingHurt(LivingHurtEvent event) {
         if (event.getEntity() instanceof AbstractHordeMob mob) SoundCues.play(mob, SoundCues.Cue.HURT);
+    }
+
+    /** Scrap repairs one third of a damaged tool/weapon; a weapon part fully repairs it. */
+    public static void onAnvilUpdate(net.minecraftforge.event.AnvilUpdateEvent event) {
+        net.minecraft.world.item.ItemStack left = event.getLeft();
+        net.minecraft.world.item.ItemStack right = event.getRight();
+        if (left.isEmpty() || !left.isDamageableItem() || left.getDamageValue() <= 0) return;
+        boolean scrap = right.is(ModItems.SCRAP_METAL.get());
+        boolean part = right.is(ModItems.WEAPON_PART.get());
+        if (!scrap && !part) return;
+        net.minecraft.world.item.ItemStack output = left.copy();
+        output.setDamageValue(RepairRules.repairedDamage(left.getDamageValue(), left.getMaxDamage(), part));
+        event.setOutput(output);
+        event.setCost(RepairRules.experienceCost(part));
+        event.setMaterialCost(1);
     }
 
     /** Re-apply faction relation overrides whenever the COMMON config (re)loads. */

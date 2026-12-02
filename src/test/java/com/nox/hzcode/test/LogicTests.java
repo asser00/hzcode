@@ -21,6 +21,7 @@ import com.nox.hzcode.entities.UnitOrderState;
 import com.nox.hzcode.sound.VoicePitch;
 import com.nox.hzcode.entities.MercenaryTactics;
 import com.nox.hzcode.entities.RecruitmentRules;
+import com.nox.hzcode.items.RepairRules;
 import com.nox.hzcode.equipment.WeaponStocker;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -63,6 +64,7 @@ public final class LogicTests {
         testEntityOrders();
         testVoicePitch();
         testMercenaryOperations();
+        testRepairRules();
         System.out.println("===================================");
         System.out.println("LogicTests: " + passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);
@@ -568,5 +570,17 @@ public final class LogicTests {
         check(!RecruitmentRules.isOwner(owner, other), "recruit.otherPlayerRejected");
         check(!RecruitmentRules.isOwner(null, owner), "recruit.missingOwnerRejected");
         check(!RecruitmentRules.isOwner(owner, null), "recruit.missingSenderRejected");
+    }
+
+    private static void testRepairRules() {
+        check(RepairRules.repairAmount(90, false) == 30, "repair.scrapThird");
+        check(RepairRules.repairAmount(2, false) == 1, "repair.scrapMinimumOne");
+        check(RepairRules.repairAmount(90, true) == 90, "repair.partFullAmount");
+        check(RepairRules.repairAmount(0, false) == 0, "repair.zeroMaxSafe");
+        check(RepairRules.repairedDamage(20, 90, false) == 0, "repair.scrapClampsAtZero");
+        check(RepairRules.repairedDamage(50, 90, false) == 20, "repair.scrapRepairsThird");
+        check(RepairRules.repairedDamage(50, 90, true) == 0, "repair.partFullyRepairs");
+        check(RepairRules.experienceCost(false) == 1, "repair.scrapCost");
+        check(RepairRules.experienceCost(true) == 4, "repair.partCost");
     }
 }

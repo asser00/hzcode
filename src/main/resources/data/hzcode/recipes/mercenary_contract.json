@@ -1,1 +1,1 @@
-{"type": "minecraft:crafting_shaped", "pattern": ["P", "I"], "key": {"P": {"item": "minecraft:paper"}, "I": {"item": "minecraft:iron_ingot"}}, "result": {"item": "hzcode:mercenary_contract"}}
+{"type": "minecraft:crafting_shaped", "pattern": ["P", "W", "I"], "key": {"P": {"item": "minecraft:paper"}, "W": {"item": "hzcode:weapon_part"}, "I": {"item": "minecraft:iron_ingot"}}, "result": {"item": "hzcode:mercenary_contract"}}

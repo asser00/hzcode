@@ -14,12 +14,13 @@ Source of truth is git + `src/`; runtime claims need log/manual evidence, not ju
 - Voice/sound infrastructure: `ModSounds`, `sounds.json` scaffold, vanilla fallbacks, deterministic gender pitch, server triggers/cooldowns, `docs/VOICE-ASSETS.md`. LogicTests 205/205, build green, boot-checked as above. Owner ogg assets pending.
 - Offline build/test pipeline: `build-offline.ps1`, `tools/run-tests.ps1`, reobf/BOM/SRG checks.
 - Phase 3 mercenary vertical slice (2026-12-02): dedicated `hzcode:mercenary` subtype reusing `SoldierEntity`, spawn egg, config-gated biome spawns, renderer/attributes/tags/lang. Escort uses a deterministic lateral employer offset; employer defense prioritizes hostiles near the employer; DEFEND reuses the persisted anchor with mercenary-specific radii; professional TACZ engagement band is 12-56 blocks with slower strafing. Recruitment/payment and owner authorization helpers are unit-tested. LogicTests 219/219, offline production build + six-egg JAR smoke green, boot-checked in `Apocalypssia-4.94 codex` with `hzcode 2.0.1` loaded and zero hzcode ERROR/FATAL in the checked log. Manual in-game verification pending.
+- Phase 4 / M4.1 materials and maintenance (2026-12-02): iron nuggets convert to scrap, scrap + iron + flint crafts weapon parts, contracts require a weapon part, anvil scrap repairs one third durability and parts fully repair damageable equipment, scavenger work can return scrap/parts, mercenary egg added to the mod tab. LogicTests 228/228, offline production build + six-egg JAR smoke green, boot-checked in `Apocalypssia-4.94 codex` with `hzcode 2.0.1` loaded and zero hzcode ERROR/FATAL in the checked log. Manual recipe/anvil/scavenger verification pending.
 
 ## IN PROGRESS
 - Phase 2.1 gameplay validation checklist below; owner-assisted, non-blocking.
 
 ## NEXT
-- Phase 4 / M4.1 repair and maintenance loop: scrap_metal + weapon_part repair recipes and scavenger-gathering integration.
+- Phase 4 / M4.2 equipment upgrades and recruitment cost balance: purposeful upgrade paths and scarcity tuning, without adding filler materials.
 
 ## PLANNED
 - Phase 3 / M3.3 contract expansion and functional role diversity: marksman/heavy/recon only when each adds real behavior/equipment; recruitment cost balance.

@@ -2,6 +2,7 @@ package com.nox.hzcode.horde;
 
 import com.nox.hzcode.entities.ModEntities;
 import com.nox.hzcode.entities.ScavengerEntity;
+import com.nox.hzcode.items.ModItems;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -66,6 +67,12 @@ public final class ScavengerWorkManager {
                     loot.add(new ItemStack(item, 8 + random.nextInt(24)));
                 }
             }
+        }
+        if (random.nextFloat() < 0.35f) {
+            loot.add(new ItemStack(ModItems.SCRAP_METAL.get(), 2 + random.nextInt(5)));
+        }
+        if (random.nextFloat() < 0.15f) {
+            loot.add(new ItemStack(ModItems.WEAPON_PART.get()));
         }
         return loot;
     }
